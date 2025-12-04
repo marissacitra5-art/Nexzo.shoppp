@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome To NEXZO SHOP</title>
+    <style>
+        body {
+            text-align: center;
+            background: #f5f5dc;
+            padding: 50px;
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 32px;
+            width: 80%;
+            max-width: 520px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #d2b48c;
+            position: relative;
+        }
+
+        /* Garis di bawah container menggunakan pseudo-element */
+        .container::after {
+            content: "";
+            display: block;
+            height: 4px; /* Tinggi garis */
+            width: 100%;
+            margin-top: 20px;
+            background-color: #1d3c45; /* Warna garis */
+            border-radius: 2px;
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+        }
+
+        h1 {
+            color: #000000;
+            margin-bottom: 10px;
+            font-size: 26px;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #8b4513;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #333333;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 28px;
+            background: #e17b07b3;
+            color: #000000;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background: #b8860b;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .note {
+            margin-top: 18px; 
+            font-size: 13px; 
+            color: #666666;
+        }
+
+        /* Animasi teks berjalan */
+        .marquee-container {
+            overflow: hidden;
+            position: relative;
+            background-color: #ffe4b5;
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: scroll-left 15s linear infinite;
+            font-weight: bold;
+            font-size: 16px;
+            color: #d35400;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Selamat Datang di Nexzo Shop</h1>
+    <h3>Tempat Belanja Terlengkap Dengan Harga Yang Terjangkau</h3>
+    
+    <!-- Teks berjalan -->
+    <div class="marquee-container">
+        <div class="marquee-text">🔥 PROMO HOT!! DISKON HINGGA 50%!!🔥🔥 BELI SEKARANG!!🔥🔥🔥</div>
+    </div>
+    
+    <p>
+        Dalam dunia yang penuh dengan pilihan, NEXZO SHOP hadir sebagai destinasi utama bagi kamu yang mencari produk-produk berkualitas tinggi dengan sentuhan estetika yang timeless.silakan login terlebih dahulu untuk memulai pengalaman berbelanja yang memuaskan. Kami berkomitmen untuk memberikan pelayanan terbaik untuk kamu, memastikan setiap kunjungan kamu menjadi pengalaman yang tak terlupakan.
+    </p>
+    <a href="login.html" class="btn">Login Sekarang</a>
+    <p class="note">
+        Belum punya akun? Jangan khawatir, silakan hubungi admin kami untuk proses pendaftaran yang cepat dan mudah. Kami siap membantu kamu bergabung dalam komunitas kami yang penuh dengan keanggunan dan kecantikan.
+    </p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome - CII CII SHOP</title>
+    <style>
+        body {
+            text-align: center;
+            background: #f5f5dc;
+            padding: 50px;
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 32px;
+            width: 80%;
+            max-width: 520px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #d2b48c;
+            position: relative;
+        }
+
+        /* Garis di bawah container menggunakan pseudo-element */
+        .container::after {
+            content: "";
+            display: block;
+            height: 4px; /* Tinggi garis */
+            width: 100%;
+            margin-top: 20px;
+            background-color: #1d3c45; /* Warna garis, bisa diganti sesuai pilihan */
+            border-radius: 2px;
+            position: absolute;
+            bottom: -4px; /* Posisi di bawah container */
+            left: 0;
+        }
+
+        h1 {
+            color: #000000;
+            margin-bottom: 10px;
+            font-size: 26px;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #8b4513;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #333333;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 28px;
+            background: #d2b48c;
+            color: #000000;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background: #b8860b;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .note {
+            margin-top: 18px; 
+            font-size: 13px; 
+            color: #666666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Selamat Datang di CII CII SHOP</h1>
+    <h3>Tempat Belanja Cantik & Aesthetic yang Elegan dan Klasik</h3>
+    <p>
+        Dalam dunia yang penuh dengan pilihan, CII CII SHOP hadir sebagai destinasi utama bagi mereka yang mencari produk-produk berkualitas tinggi dengan sentuhan estetika yang timeless. Untuk mengakses fitur lengkap seperti katalog produk yang luas, data member yang terorganisir dengan baik, dan halaman dashboard yang intuitif, silakan login terlebih dahulu untuk memulai pengalaman berbelanja yang memuaskan dan elegan. Kami berkomitmen untuk memberikan pelayanan terbaik dengan desain yang klasik dan fungsionalitas yang modern, memastikan setiap kunjungan Anda menjadi pengalaman yang tak terlupakan.
+    </p>
+    <a href="login.html" class="btn">Login Sekarang</a>
+    <p class="note">
+        Belum punya akun? Jangan khawatir, silakan hubungi admin kami untuk proses pendaftaran yang cepat dan mudah. Kami siap membantu Anda bergabung dalam komunitas kami yang penuh dengan keanggunan dan kecantikan.
+    </p>
+</div>
+
+</body>
+</html>

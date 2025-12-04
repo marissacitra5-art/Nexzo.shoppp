@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Katalog Produk</title>
+    <style>
+        :root {
+            --warna-dongker: #003366;
+            --warna-oren: #FF8C00;
+            --warna-oren-muda: #FFA500;
+            --warna-putih: #fffce0;
+            --warna-hitam: #000000;
+        }
+
+        body {
+            background-color: var(--warna-dongker);
+            font-family: 'Georgia', serif;
+            padding: 20px;
+            margin: 0;
+            color: var(--warna-putih);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: var(--warna-putih);
+            font-family: 'Georgia', serif;
+            border-bottom: 3px solid var(--warna-oren);
+            padding-bottom: 10px;
+            animation: bergerak 3s linear infinite;
+        }
+
+        /* Animasi bergerak judul */
+        @keyframes bergerak {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Tombol keranjang */
+        .btn-keranjang {
+            background-color: var(--warna-oren);
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: var(--warna-putih);
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+            box-shadow: 0 4px 8px rgba(255, 140, 0, 0.4);
+            transition: all 0.2s;
+        }
+
+        .btn-keranjang:hover {
+            background-color: var(--warna-oren-muda);
+            transform: scale(1.05);
+        }
+
+        /* Grid produk */
+        .produk-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Card produk */
+        .produk {
+            background-color: var(--warna-putih);
+            border: 2px solid var(--warna-oren);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            color: var(--warna-dongker);
+        }
+
+        .produk:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            transform: translateY(-5px);
+        }
+
+        .produk img {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+            display: block;
+            margin: 0 auto 10px auto;
+            border-radius: 8px;
+        }
+
+        .produk h4 {
+            font-size: 16px;
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        .produk p {
+            font-size: 14px;
+            margin: 6px 0;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--warna-oren);
+            border: none;
+            border-radius: 8px;
+            color: var(--warna-putih);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--warna-oren-muda);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>Skincare And Make Up</h2>
+    <!-- Tombol menuju keranjang -->
+    <a class="btn-keranjang" href="keranjang.html" target="konten">🛒 Keranjang</a>
+</div>
+
+<div class="produk-container">
+    <div class="produk">
+        <img src="k1.jpeg" alt="Lip Serum" />
+        <h4>Gald2Glow BRIGTENING Lip Serum</h4>
+        <p>Rp 50.000</p>
+        <button onclick="tambah('Gald2Glow BRIGTENING Lip Serum', 50000)">+ Keranjang</button>
+    </div>
+    <div class="produk">
+        <img src="k2" alt="Foundation" />
+        <h4>Glad2Glow Perfect Blurring Foundation Make Up</h4>
+        <p>Rp 70.000</p>
+        <button onclick="tambah('Glad2Glow Perfect Blurring Foundation Make Up', 70000)">+ Keranjang</button>
+    </div>
+    <div class="produk">
+        <img src="k3.jpeg" alt="Clay Mask" />
+        <h4>Glad2Glaw Clay Stick Mask</h4>
+        <p>Rp 40.000</p>
+        <button onclick="tambah('Glad2Glaw Clay Stick Mask', 40000)">+ Keranjang</button>
+    </div>
+    <div class="produk">
+        <img src="k4.jpeg" alt="Blush" />
+        <h4>Glad2Glow Pomegranate 5% Niacinamide Brightening Moisturizer</h4>
+        <p>Rp 35.000</p>
+        <button onclick="tambah('Glad2Glow Pomegranate 5% Niacinamide Brightening Moisturizer', 35000)">+ Keranjang</button>
+    </div>
+    <div class="produk">
+        <img src="k5.webp" alt="Serum Wajah" />
+        <h4>Glad2Glow (G2G) Peach Retinol Serum</h4>
+        <p>Rp 85.000</p>
+        <button onclick="tambah('Glad2Glow (G2G) Peach Retinol Serum', 85000)">+ Keranjang</button>
+    </div>
+    <div class="produk">
+        <img src="k6.jpeg" alt="Eyeliner" />
+        <h4>G2G Brightening Body Serum (Glad2Glow) </h4>
+        <p>Rp 30.000</p>
+        <button onclick="tambah('G2G Brightening Body Serum (Glad2Glow) ', 30000)">+ Keranjang</button>
+    </div>
+    <div class="produk">
+        <img src="k7.jpeg" alt="Skin Mist" />
+        <h4>G2G micellar water pink (Glad2Glow Cherry Blossom Betaine Micellar Water)</h4>
+        <p>Rp 60.000</p>
+        <button onclick="tambah('G2G micellar water pink (Glad2Glow Cherry Blossom Betaine Micellar Water)', 60000)">+ Keranjang</button>
+    </div>
+    <div class="produk">
+        <img src="k8.jpeg" alt="Face Wash" />
+        <h4>g2g mixberry juicy lip serum</h4>
+        <p>Rp 45.000</p>
+        <button onclick="tambah('g2g mixberry juicy lip serum', 45000)">+ Keranjang</button>
+    </div>
+</div>
+
+<!-- =================== KATEGORI SEPATU =================== -->
+<h2>Sepatu</h2>
+<div class="produk-container">
+    <div class="produk">
+        <img src="s1.jpg" />
+        <h4>Sepatu Sneakers White</h4>
+        <p>Rp 120.000</p>
+        <button onclick="tambah('Sepatu Sneakers White', 120000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="s2" />
+        <h4>Sepatu Running Sport</h4>
+        <p>Rp 150.000</p>
+        <button onclick="tambah('Sepatu Running Sport', 150000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="s3.webp" />
+        <h4>Flat Shoes Casual</h4>
+        <p>Rp 85.000</p>
+        <button onclick="tambah('Flat Shoes Casual', 85000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="s4.jpeg" />
+        <h4>Boots Fashion Wanita</h4>
+        <p>Rp 170.000</p>
+        <button onclick="tambah('Boots Fashion Wanita', 170000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="s5" />
+        <h4>Slip On Simple</h4>
+        <p>Rp 70.000</p>
+        <button onclick="tambah('Slip On Simple', 70000)">+ Keranjang</button>
+    </div>
+</div>
+
+<!-- =================== KATEGORI BAJU =================== -->
+<h2>Baju</h2>
+<div class="produk-container">
+    <div class="produk">
+        <img src="ba1.jpeg" />
+        <h4>Kaos Oversize</h4>
+        <p>Rp 55.000</p>
+        <button onclick="tambah('Kaos Oversize', 55000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="ba2.jpeg" />
+        <h4>Kemeja Flanel</h4>
+        <p>Rp 95.000</p>
+        <button onclick="tambah('Kemeja Flanel', 95000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="ba3.jpeg" />
+        <h4>Dress Casual Wanita</h4>
+        <p>Rp 130.000</p>
+        <button onclick="tambah('Dress Casual Wanita', 130000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="ba4.jpeg" />
+        <h4>Hoodie Polos</h4>
+        <p>Rp 110.000</p>
+        <button onclick="tambah('Hoodie Polos', 110000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="ba5.jpeg" />
+        <h4>Cardigan Rajut</h4>
+        <p>Rp 80.000</p>
+        <button onclick="tambah('Cardigan Rajut', 80000)">+ Keranjang</button>
+    </div>
+</div>
+
+<!-- =================== KATEGORI AKSESORIS =================== -->
+<h2>Aksesoris</h2>
+<div class="produk-container">
+    <div class="produk">
+        <img src="ak1.jpeg" />
+        <h4>Kalung Butterfly</h4>
+        <p>Rp 25.000</p>
+        <button onclick="tambah('Kalung Butterfly', 25000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="ak2.jpeg" />
+        <h4>Gelang Couple</h4>
+        <p>Rp 30.000</p>
+        <button onclick="tambah('Gelang Couple', 30000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="ak3.jpeg" />
+        <h4>Anting Hoop</h4>
+        <p>Rp 20.000</p>
+        <button onclick="tambah('Anting Hoop', 20000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="ak4.jpeg" />
+        <h4>Scrunchie Rambut</h4>
+        <p>Rp 10.000</p>
+        <button onclick="tambah('Scrunchie Rambut', 10000)">+ Keranjang</button>
+    </div>
+
+    <div class="produk">
+        <img src="ak5.jpeg" />
+        <h4>Jam Tangan Mini</h4>
+        <p>Rp 45.000</p>
+        <button onclick="tambah('Jam Tangan Mini', 45000)">+ Keranjang</button>
+    </div>
+</div>
+
+<script>
+function tambah(nama, harga) {
+    // Ambil keranjang dari localStorage, atau array kosong jika belum ada
+    let keranjang = JSON.parse(localStorage.getItem("keranjang")) || [];
+    
+    // Tambahkan produk baru (dengan qty default 1)
+    keranjang.push({ nama: nama, harga: harga, qty: 1 });
+    
+    // Simpan kembali ke localStorage
+    localStorage.setItem("keranjang", JSON.stringify(keranjang));
+    
+    // Alert konfirmasi
+    alert("✔ " + nama + " berhasil ditambahkan ke keranjang!");
+    
+    // Debug: Cetak ke console untuk memastikan
+    console.log("Keranjang saat ini:", keranjang);
+}
+</script>
+
+</body>
+</html>

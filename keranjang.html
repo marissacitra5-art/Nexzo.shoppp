@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keranjang Belanja</title>
+    <style>
+        :root {
+            --warna-latar: linear-gradient( #ffe0b2, #ffb74d );
+            --warna-box: #ffffff;
+            --warna-judul: #fb8c00; /* Oranye Gelap */
+            --warna-table-header: #ffe0b2;
+            --warna-table-text: #d36200;
+            --warna-btn: #fb8c00; /* Oranye */
+            --warna-btn-hover: #ef6c00;
+            --warna-total: #ffe0b2;
+            --warna-toast-bg: #ffe0b2;
+            --warna-toast-text: #d36200;
+            --warna-border: #ffd699;
+            --warna-input-border: #ffc107;
+        }
+
+        body {
+            background: var(--warna-latar);
+            font-family: 'Georgia', serif;
+            padding: 30px;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .keranjang-box {
+            background: var(--warna-box);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: muncul 1s ease-out;
+        }
+
+        @keyframes muncul {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--warna-judul);
+            margin-bottom: 20px;
+            font-size: 26px;
+            animation: bergerak 3s infinite alternate;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff0f8;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid var(--warna-border);
+            text-align: center;
+        }
+
+        th {
+            background: var(--warna-table-header);
+            color: var(--warna-table-text);
+            font-size: 15px;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid var(--warna-input-border);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .checkout-btn {
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--warna-btn);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background: var(--warna-btn-hover);
+            transform: scale(1.02);
+        }
+
+        .total-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: var(--warna-total);
+            border-radius: 12px;
+            color: #d36200;
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            animation: bergerak 2s infinite alternate;
+        }
+
+        /* Notifikasi toast */
+        .toast {
+            position: fixed;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--warna-toast-bg);
+            padding: 15px 25px;
+            border-radius: 15px;
+            color: var(--warna-toast-text);
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(255, 242, 211, 0.2);
+            opacity: 0;
+            transition: 0.5s;
+            z-index: 999;
+        }
+
+        .toast.show {
+            top: 20px;
+            opacity: 1;
+        }
+
+        /* Animasi bergerak judul */
+        @keyframes bergerak {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="keranjang-box">
+    <h2>🛒 Keranjang Belanja Kamu</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Produk</th>
+                <th>Harga</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody id="isiKeranjang"></tbody>
+    </table>
+    <div id="totalBox" class="total-box"></div>
+    <button class="checkout-btn" onclick="checkout()">Checkout 💖</button>
+</div>
+
+<div id="toast" class="toast">Checkout berhasil! 🎀</div>
+
+<script>
+let keranjang = JSON.parse(localStorage.getItem("keranjang")) || [
+    { nama: "Produk A", harga: 50000, qty: 1 },
+    { nama: "Produk B", harga: 75000, qty: 1 },
+    { nama: "Produk C", harga: 30000, qty: 1 }
+];
+
+// ==========================
+// TAMPILKAN PRODUK
+// ==========================
+function tampilkanKeranjang() {
+    let html = "";
+    let total = 0;
+
+    keranjang.forEach((item, index) => {
+        let subtotal = item.harga * item.qty;
+        total += subtotal;
+
+        html += `
+            <tr>
+                <td style="text-align: left;">${item.nama}</td>
+                <td>Rp ${item.harga.toLocaleString()}</td>
+                <td>
+                    <input type="number" value="${item.qty}" min="1"
+                        onchange="ubahQty(${index}, this.value)">
+                </td>
+                <td>Rp ${subtotal.toLocaleString()}</td>
+            </tr>
+        `;
+    });
+
+    // Diskon otomatis
+    let diskon = 0;
+    if (keranjang.length >= 5) diskon = 20;
+    else if (keranjang.length >= 3) diskon = 10;
+    else if (keranjang.length >= 2) diskon = 5;
+
+    let potongan = total * (diskon / 100);
+    let totalAkhir = total - potongan;
+
+    document.getElementById("isiKeranjang").innerHTML = html;
+    document.getElementById("totalBox").innerHTML =
+        `Total: Rp ${totalAkhir.toLocaleString()}  
+         <br>Diskon: ${diskon}% 🎀`;
+}
+
+// ==========================
+// UBAH QTY
+// ==========================
+function ubahQty(index, qty) {
+    keranjang[index].qty = parseInt(qty);
+    localStorage.setItem("keranjang", JSON.stringify(keranjang));
+    tampilkanKeranjang();
+}
+
+// ==========================
+// CHECKOUT
+// ==========================
+function checkout() {
+    if (keranjang.length === 0) {
+        alert("Keranjang kosong! Tambahkan produk dulu 💖");
+        return;
+    }
+
+    let total = keranjang.reduce((sum, item) => sum + item.harga * item.qty, 0);
+
+    let diskon = 0;
+    if (keranjang.length >= 5) diskon = 20;
+    else if (keranjang.length >= 3) diskon = 10;
+    else if (keranjang.length >= 2) diskon = 5;
+
+    let totalAkhir = total - (total * (diskon / 100));
+
+    alert(`Total yang dibayar: Rp ${totalAkhir.toLocaleString()} 🎀`);
+
+    // Kosongkan keranjang
+    keranjang = [];
+    localStorage.setItem("keranjang", JSON.stringify(keranjang));
+    tampilkanKeranjang();
+
+    // Tampilkan notifikasi toast
+    let toast = document.getElementById("toast");
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+        // Setelah toast hilang, langsung ke halaman katalog
+        window.location.href = "katalog.html"; // Ganti sesuai URL katalog kamu
+    }, 3000);
+}
+
+// Panggil saat halaman dimuat
+tampilkanKeranjang();
+</script>
+</body>
+</html>

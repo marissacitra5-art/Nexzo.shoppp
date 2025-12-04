@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login Berhasil</title>
+<style>
+  body {
+    font-family: Georgia, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #fdf0e4;
+    text-align: center;
+  }
+
+  h1 {
+    color: #d35400;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #d35400;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background-color: #a04000;
+  }
+</style>
+</head>
+<body>
+
+<h1>Sudah Login, Terima Kasih</h1>
+<p>Sekarang Anda akan dialihkan ke katalog...</p>
+<button id="kembaliBtn">Kembali ke Katalog</button>
+
+<script>
+  const loggedIn = localStorage.getItem('loggedIn');
+
+  if (loggedIn === 'true') {
+    // Otomatis pindah ke katalog setelah 3 detik
+    setTimeout(function() {
+      window.location.href = 'katalog.html'; // halaman katalog
+    }, 3000);
+  } else {
+    // Jika tidak login, kembali ke login
+    window.location.href = 'login.html';
+  }
+
+  // Tombol kembali ke katalog
+  document.getElementById('kembaliBtn').addEventListener('click', function() {
+    window.location.href = 'katalog.html';
+  });
+</script>
+
+</body>
+</html>

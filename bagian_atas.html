@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: #39589f; /* Warna latar belakang */
+            font-family: 'Times New Roman', serif;
+            padding: 20px 50px 50px 50px;
+            text-align: left;
+            margin: 0;
+            color: #000000; /* Warna teks */
+        }
+
+        .box {
+            background: #fff8e5; /* Warna box putih */
+            padding: 25px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            border: 1px solid #d2b48c;
+            position: relative;
+        }
+
+        /* Garis di bawah box, warna sama dengan garis dalam contoh */
+        .box::after {
+            content: "";
+            display: block;
+            height: 4px; /* Tinggi garis */
+            width: 100%;
+            margin-top: 10px;
+            background-color: #1d3c45; /* Warna garis */
+            border-radius: 2px;
+        }
+
+        h1 {
+            color: #000000; /* Warna teks judul */
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Nexzo Shop</h1>
+    </div>
+</body>
+</html>

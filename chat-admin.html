@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Admin</title>
+
+<style>
+  :root {
+    --warna-oren: #fb8c00;
+    --warna-cream: #fdf5e6;
+    --warna-user: #ffe0b2;
+    --warna-admin: #ffd699;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: var(--warna-cream);
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: var(--warna-oren);
+    margin-bottom: 20px;
+  }
+
+  .chat-container {
+    max-width: 900px;
+    margin: auto;
+    height: 80vh;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #fffaf2;
+  }
+
+  .message {
+    max-width: 70%;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    word-wrap: break-word;
+  }
+
+  .user {
+    align-self: flex-end;
+    background: var(--warna-user);
+  }
+
+  .admin {
+    align-self: flex-start;
+    background: var(--warna-admin);
+  }
+
+  .chat-input {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #ccc;
+  }
+
+  input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #888;
+  }
+
+  button {
+    background: var(--warna-oren);
+    color: white;
+    padding: 12px 20px;
+    margin-left: 10px;
+    border-radius: 20px;
+    border: none;
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="judulAdmin">Chat Admin</h1>
+
+<div class="chat-container">
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="chat-input">
+    <input type="text" id="pesanInput" placeholder="Ketik pesan..." />
+    <button onclick="kirimPesan()">Kirim</button>
+  </div>
+</div>
+
+<script>
+  const admin = localStorage.getItem("adminTerpilih");
+
+  if(admin){
+    document.getElementById("judulAdmin").innerHTML = "Chat Dengan " + admin;
+  }
+
+  const chatMessages = document.getElementById("chatMessages");
+  const pesanInput = document.getElementById("pesanInput");
+
+  function tampilkan(pengirim, teks){
+    const div = document.createElement("div");
+    div.className = "message " + pengirim;
+    div.innerText = teks;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function kirimPesan(){
+    const teks = pesanInput.value.trim();
+    if(!teks) return;
+
+    tampilkan("user", teks);
+    pesanInput.value = "";
+
+    setTimeout(() => {
+      tampilkan("admin", "Oke, pesan kamu sudah diterima!");
+    }, 800);
+  }
+</script>
+
+</body>
+</html>
